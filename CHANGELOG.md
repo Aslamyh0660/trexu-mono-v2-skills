@@ -29,3 +29,16 @@ Every item below is now binding (see `STYLE_MONO_V2.md`, marked **[v2.1]**).
 - Rejected approaches documented: halftoned real machine photos, primitive/icon vectors, Reem Kufi subtitle, plain backgrounds, dark torn panel with robot hand.
 - `examples/thumbnail-v2.2/`: approved thumbnail, evolution board, standalone `thumb_samurai.py`, hero prompt pattern. `fonts/Lalezar-Regular.ttf` (+ OFL) added.
 - Clarified (Hossein): only the fonts, layout, brush, wording, hero quality bar and background principle are fixed; the samurai / flag / logo / seigaiha are the Japan example and must not be reused.
+
+## v2.3 — 2026-12-26 · External skills bundled + routing
+
+So that any AI reading this repo also uses the best open skills for each step — **without** changing the TREXU MONO v2 look.
+
+1. **`external/`** — one bundle per source repo (`external/<owner>__<repo>.md`) for 23 third-party skill repos: header (source URL, licence + copyright, fetch date, pipeline step) and the selected `SKILL.md` texts plus small essential references, unmodified. Index and licence notices in `external/README.md`. Repos without a licence (NoizAI/skills, vibe-motion/skills) are **link-only** with a summary in our own words.
+2. **Routing** — new section *External skills — read the matching ones before each step* near the top of `SKILL.md` (task → bundle → section), and an *External skills to read for this step* block in every `skills/<step>/SKILL.md`.
+3. **Precedence rule (binding):** `STYLE_MONO_V2.md` › `TASTE.md` › `CHANNEL.md` › Hossein's rules › `SKILL.md` › external skills. External skills give technique, process, QA and code only — never the look (strictly 2D, one accent, no 3D/shaders/glow, Persian RTL, voice-first audio, real licensed music only, thumbnail §0.6).
+4. **`tools/fetch_external_skills.sh`** — clones all 23 originals into `external/_cache/` (gitignored) for full scripts/references.
+5. **Deliberately excluded:** 3D / shader / glow skills (Hmzbo threejs & wgpu-shaders, Darkshanu shader-procedural-bg, most of vibe-motion), off-niche commercial templates, LinkedIn-only, avatar/Blender and office-document skills.
+
+## v2.4 — 2026-12-26 · Follower feedback
+- STYLE_MONO_V2 §11: follower feedback recorded as guidance to weigh (not hard rules): AI-look, repetition of transitions/SFX, SFX level, explainer rhythm, emphasis-only glitch. music-sfx updated.

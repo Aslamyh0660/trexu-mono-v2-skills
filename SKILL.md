@@ -23,6 +23,40 @@ This is a *style DNA*, not a template. Each film is invented fresh for its narra
 6. `CHANNEL.md` — channel profile and standing rules.
 7. Sub-skills in `skills/` for the steps before and after motion (`topic-ideas` → `narration-script` → `voice-audio-prep` → **this skill** → `music-sfx` → `thumbnail` → `title-description` → `upload-publishing` → `analytics-review`).
 8. `CREDITS.md` — every external skill/repo this system was built from, with links.
+9. `external/README.md` — the 23 bundled third-party skills and the routing below (read the matching ones before each step).
+
+---
+
+## External skills — read the matching ones before each step
+
+`external/` bundles 23 third-party skill repos (index + licences: [`external/README.md`](external/README.md); full originals: `bash tools/fetch_external_skills.sh` → `external/_cache/`). **Before each task below, open the listed bundle(s) and read the named section(s)** (`## SKILL <path>` headings inside the bundle). Every `skills/<step>/SKILL.md` repeats the list for its step.
+
+> **Precedence (binding, never negotiable):** `STYLE_MONO_V2.md` › `TASTE.md` › `CHANNEL.md` › Hossein's rules › this `SKILL.md` › external skills. External skills supply **technique, process, QA and code only — never the look.** Whatever an external skill says, the film stays strictly 2D paper/ink with ONE accent; no 3D, isometric, shaders, glow, gradients-as-style, neon or glassmorphism; Persian RTL typography; voice-first audio at −14 LUFS; real licensed human-made music only (AI-music skills = API/process reference, never the bed); thumbnails follow `skills/thumbnail §0.6`. If an external skill conflicts with these, ignore that part silently and keep its technique.
+
+| Task | Read (bundle in `external/` → section) |
+|---|---|
+| Motion art direction, motion personality, beat intent | `iart-ai__motion-skills.md` → `skills/motion-art-direction`; `Mort1d__motion-graphics-skills.md` → `motion-graphics` (refs `direction.md`, `story-and-motion.md`) |
+| Easing, timing, spacing, 12 principles, springs | `iart-ai__motion-skills.md` → `skills/animation-principles` (+ refs `easing-curves`, `easing-graph-editor`, `twelve-principles`); `Darkshanu__motion-graphics-skills.md` → `physics-spring-choreography`; Disney rules summary in `vibe-motion__skills.md` |
+| Storyboard / beat sheet / VO-fits-time check | `Darkshanu__motion-graphics-skills.md` → `storyboard-timeline-director`; `alirezarezvani__claude-skills.md` → `video-beat-board`, `video-director`; `iart-ai__motion-skills.md` → `explainer-video` (ref `script-to-screen-workflow`) |
+| Remotion build (`template/`) | `iart-ai__motion-skills.md` → `skills/remotion-video` (ref `api-and-patterns`); `Hmzbo__animation-skills.md` → `source-available/remotion` |
+| Frame-drawn JS / GSAP / Motion Canvas / Manim (2D only) | `iart-ai__motion-skills.md` → `javascript-animation`; `Hmzbo__animation-skills.md` → `gsap-motion`, `motion-canvas`, `manim`; `alirezarezvani__claude-skills.md` → `video-animatic` |
+| Python / keyframe engines (our engine is Python) | `VasiniDevi__motion-skills.md` → `motion_engine`, `lottie_engine`, `motion_templates`; `Mort1d__motion-graphics-skills.md` → refs `pipeline.md`, `scene-cookbook.md` |
+| Kinetic typography, keyword captions, title takeovers | `Darkshanu__motion-graphics-skills.md` → `kinetic-typography`; `skillandhq__creative-skills.md` → `kinetic-type-carousel-video`, `kinetic-type-event-teaser`; `yihui-dev__skillry-skills.md` → `bs-creatormotion-type-*` |
+| Marker strokes, hand-drawn emphasis, circles/underlines | `skillandhq__creative-skills.md` → `short-video-motion-marker-emphasis-pack`, `social-content-marker-sketch-ig-carousel`, `social-content-chalkboard-mechanism-cards` |
+| Charts, odometers, data beats | `iart-ai__motion-skills.md` → `skills/chart-animation` (refs `data-pipeline`, `bar-chart-race`); `yihui-dev__skillry-skills.md` → `bs-creatormotion-comparison-*`, `split-chart-swap`, `spotlight-metric-to-detail`; `skillandhq__creative-skills.md` → `year-in-data-poster` |
+| Diagrams, timelines, infographics | `iart-ai__motion-skills.md` → `animated-infographic`; `yihui-dev__skillry-skills.md` → `bs-creatormotion-diagram-*`; `ArnavPuri__designskills.md` → `infographic` |
+| Editorial / Swiss-grid page layout | `skillandhq__creative-skills.md` → `editorial-magazine-event-poster`, `swiss-grid-talk-deck`; `ArnavPuri__designskills.md` → `layout-composition`, `typography`; `anthropics__skills.md` → `canvas-design` |
+| Chapter cards, intros/outros, lower thirds, subscribe bugs | `yihui-dev__skillry-skills.md` → `bs-creatormotion-chapter-*`; `skillandhq__creative-skills.md` → `show-intro-outro-kit`; `iart-ai__motion-skills.md` → `lower-thirds` |
+| Paper-cutout scenes | `yihui-dev__skillry-skills.md` → `bs-paper-cutout-story-video` |
+| Transitions (match cuts, wipes) — restyle as print transitions | `MengTo__Skills.md` → `design-motion-for-shot-transitions`; `yihui-dev__skillry-skills.md` → `bs-creatormotion-transition-polygon-wipe` |
+| Reference-film analysis, whole-film plan → build → verify | `unclejobs-ai__motion-video-skill.md` → `motion-video-production` (refs `reference-analysis`, `verification`, `gotchas`, `licensing`); `michaelboeding__skills.md` → `video-producer-agent` |
+| Lottie / SVG morph, raster logo → SVG | `Darkshanu__motion-graphics-skills.md` → `svg-lottie-morph`; `pixel2motion` summary in `vibe-motion__skills.md` |
+| Sound design & SFX sync | `Mort1d__motion-graphics-skills.md` → ref `sound-design.md`; then `skills/music-sfx` list |
+| Scene QA (Step 7) | `MengTo__Skills.md` → `review-video-scenes`; `iart-ai__motion-skills.md` → `javascript-animation` ref `qc.md`; `ArnavPuri__designskills.md` → `design-critique`; `unclejobs-ai__motion-video-skill.md` → ref `verification.md` |
+| Export, loudness & delivery QA (Step 8) | `Darkshanu__motion-graphics-skills.md` → `broadcast-export-qa`; `alirezarezvani__claude-skills.md` → `video-conform` |
+| Finding more motion skills | `iart-ai__awesome-motion-skills.md`; `charetterat__awesome-agent-motion-skills.md` |
+| Editing / adding skills in this repo | `anthropics__skills.md` → `skill-creator` |
+| Topic ideas, script, voice, music, thumbnail, title, upload, analytics | see the **External skills to read for this step** block at the top of each `skills/<step>/SKILL.md` |
 
 ---
 

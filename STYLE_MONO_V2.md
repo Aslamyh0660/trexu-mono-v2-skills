@@ -183,3 +183,13 @@ Sourced from **`iart-ai/motion-skills`** (`motion-art-direction` + `animation-pr
 ## 10 · Example film (the only place `#E11D48` is "finished")
 
 `examples/trexu-mono-v2/` — the 120 s Japan AI explainer (19 beats, 18 print transitions across 18 boundaries / 8 kinds, 1080×1920 vertical, 30 fps). Its accent is `#E11D48` because that is what this film was made with. **Copy the technique, never the accent and never the shots.**
+
+## 11 · [v2.4] Viewer feedback — guidance, not law (follower review of the 16:9 Japan film, 2026-12-26)
+
+> Hossein: use this feedback as **help, not as rules to follow blindly**. It is one viewer's opinion. Weigh each point against the film, the narration and Hossein's own rules (which always win); apply it where it makes the film better, ignore it where it doesn't. Numbers below are starting points, not limits.
+
+- **"Looks AI-made."** Worth watching for: template sameness, perfect symmetry, evenly spaced everything, generic icons. Prefer choices that feel designed for *this* sentence (real photos/UI, hand-made imperfection) — without losing the MONO v2 look.
+- **"Transitions and SFX repeat a lot."** Ask per scene whether a transition is earned; often keeping the page and changing what's on it reads better. Vary transition kinds and samples. (Starting point: transitions at real section changes.)
+- **"SFX channel too loud."** Check the SFX bus against the voice on phone speakers; lower it if it competes with the narration (try ~−6 dB and listen).
+- **"Animation rhythm too fast for an explainer."** Check readability: does the viewer have time to read each reveal? Slow down where they don't; keep energy where the narration is fast.
+- **"Sudden moves / shake / glitch only for emphasis synced to narration."** Good default: tie these to a stressed word; keep them rare so they stay strong.
