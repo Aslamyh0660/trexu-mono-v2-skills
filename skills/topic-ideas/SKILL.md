@@ -7,6 +7,14 @@ description: Find, verify and pitch the next video topic for the Hossein Trexu c
 
 Read `../../CHANNEL.md` first. The goal is a topic that wins the click in Browse (the channel's main traffic source) and still teaches something lasting.
 
+## External skills to read for this step
+
+> **Precedence:** `../../STYLE_MONO_V2.md`, `../../TASTE.md`, `../../CHANNEL.md` and Hossein's rules always win; external skills give technique, process and QA only — never the look, never the channel's rules. Bundles live in `../../external/` (index: `../../external/README.md`); read the named `## SKILL …` section.
+
+- `ravsau__youtuber-skills.md` → `youtube-outliers` (3× outliers in a niche), `youtube-comments-to-ideas`, `youtube-lane`, `youtube-shorts`
+- `Jakeschincariol__youtube-agent-skill.md` → `yt-plan`, `yt-viral`
+- `alirezarezvani__claude-skills.md` → `video-content-strategist`, `content-strategy`, `youtube-full` (transcripts / channel RSS without an API key)
+
 ## 1 · What a good topic is
 - **AI / computer science / tech at its core.** Other sciences (physics, biology, math, economics) only as a layer inside the story.
 - **Fresh and surprising**: a new paper, a new release, a strange benchmark result, a company move with a hidden reason, an unexpected failure. Lesser-known beats famous.
