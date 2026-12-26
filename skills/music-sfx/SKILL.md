@@ -7,6 +7,17 @@ description: Choose and mix the music score and sound effects for a Hossein Trex
 
 Read `../../CHANNEL.md` (Audio) and `/SKILL.md` (One-Take Portal Motion: section 5 Narration sync rules, section 7 Sound design). The narration is always the clearest thing in the mix.
 
+## External skills to read for this step
+
+> **Precedence:** `../../STYLE_MONO_V2.md`, `../../TASTE.md`, `../../CHANNEL.md` and Hossein's rules always win; external skills give technique, process and QA only — never the look, never the channel's rules. Bundles live in `../../external/` (index: `../../external/README.md`); read the named `## SKILL …` section.
+
+- Music bed = real licensed human-made tracks ONLY (§1). AI-music skills below are API/process references, never the bed
+- `Mort1d__motion-graphics-skills.md` → `motion-graphics` ref `sound-design.md` (SFX layering, sync, ducking)
+- `alirezarezvani__claude-skills.md` → `video-conform` (voice + music mix, loudness normalisation, export gate)
+- `Darkshanu__motion-graphics-skills.md` → `broadcast-export-qa` (deterministic ffmpeg export commands)
+- `NoizAI__skills.md` (link-only) → `sound-fx` (only as a fallback for a missing paper/print SFX)
+- `eachlabs__skills.md` → `eachlabs-music`; `michaelboeding__skills.md` → `music-generation`, `audio-producer-agent` (reference only — see first line)
+
 ## 1 · Music
 
 > **[v2.1] Never synthesize the music.** A generated pad + brush tick + sub-pulse bed (built in code) was used on the 16:9 Japan film and Hossein called it awful. Music is always a real, human-made, licensed track (or several). If you cannot get a licensed track, ship the voice + SFX with no music and say so — never a code-generated bed.
@@ -32,6 +43,9 @@ Read `../../CHANNEL.md` (Audio) and `/SKILL.md` (One-Take Portal Motion: section
 | Ending + end screen | 16:00–end | A' | settle, resolve | 2 |
 
 ## 2 · SFX character
+
+> **[v2.4] Follower feedback (guidance, not law):** one viewer found SFX loud and repetitive. Check the SFX bus against the voice on phone speakers and lower it if it competes (try ~−6 dB); vary samples; keep shake/glitch hits for narrated emphasis. Judge per film — see STYLE_MONO_V2 §11.
+
 - iPhone-like: soft taps, glassy ticks, muted plucks, gentle airy swells. Original or licensed (CC0 packs are fine); **never ripped from iOS**.
 - **Sparse and consistent**: roughly one sound every 2–4 s; group staggered lists into one sound. Dense SFX (one per tiny motion, hundreds per video) sounds cluttered and unprofessional.
 - Small drawn elements (an X, a check) get their own quiet sound.
