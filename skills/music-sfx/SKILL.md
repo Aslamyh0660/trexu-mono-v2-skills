@@ -8,6 +8,11 @@ description: Choose and mix the music score and sound effects for a Hossein Trex
 Read `../../CHANNEL.md` (Audio) and `/SKILL.md` (One-Take Portal Motion: section 5 Narration sync rules, section 7 Sound design). The narration is always the clearest thing in the mix.
 
 ## 1 · Music
+
+> **[v2.1] Never synthesize the music.** A generated pad + brush tick + sub-pulse bed (built in code) was used on the 16:9 Japan film and Hossein called it awful. Music is always a real, human-made, licensed track (or several). If you cannot get a licensed track, ship the voice + SFX with no music and say so — never a code-generated bed.
+- **Where to get it:** YouTube Audio Library (no attribution or as listed), Kevin MacLeod / incompetech (CC BY 4.0, exact credit), Pixabay Music (Pixabay licence), or a paid library Hossein owns. Download the file itself, keep it in `music/`, log it in `used-tracks.md`.
+- **Pick by ear-proxy:** choose tracks whose own page describes the mood (calm, ambient, piano, koto…), check the BPM is ≤ ~100 and that it has no drums in the section you use; prefer the section with the least melody under dense narration.
+- **Short films (≤ 2 min):** 1–2 tracks, one change at the main pivot. Long films: the multi-track plan below.
 - Mood: **calm, distinctive, cinematic**: ambient, soft piano, pads, light texture. **No driving or pounding beats, no epic hits.**
 - **Several tracks per video**, changing at section boundaries with 2–4 s crossfades; never one track for the whole video.
 - **Fresh tracks every video**: never reuse a track from an earlier video. Keep `used-tracks.md` (title, source, licence, video).
