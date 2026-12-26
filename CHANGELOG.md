@@ -23,3 +23,8 @@ Every item below is now binding (see `STYLE_MONO_V2.md`, marked **[v2.1]**).
 10. **Text always RIGHT, images / symbols always LEFT.**
 11. **Real things in Vox collage style:** real flag (e.g. Hinomaru), real logos, real photo cut-outs.
 12. Accurate objects, no tiny English corner captions, no half-cut bleed word.
+
+## v2.2 — 2026-12-26 · Approved thumbnail formula
+- `skills/thumbnail/SKILL.md` §0.6: exact fonts (headline + punchline **Lalezar Regular** 250 / 230 px with stepped hard print shadow; subtitle **Vazirmatn Black** 70 px, two lines), ink brush underline under the key words, direct wording, text right / visuals left, one bespoke illustrated fusion hero (robot samurai) with sticker border, real flag + real logo behind it, uniform patterned background (seigaiha), light theme default.
+- Rejected approaches documented: halftoned real machine photos, primitive/icon vectors, Reem Kufi subtitle, plain backgrounds, dark torn panel with robot hand.
+- `examples/thumbnail-v2.2/`: approved thumbnail, evolution board, standalone `thumb_samurai.py`, hero prompt pattern. `fonts/Lalezar-Regular.ttf` (+ OFL) added.
