@@ -11,6 +11,18 @@ The example in `examples/trexu-mono-v2/` (`thumb-16x9.png`, source `examples/tre
 
 ---
 
+## External skills to read for this step
+
+> **Precedence:** `../../STYLE_MONO_V2.md`, `../../TASTE.md`, `../../CHANNEL.md` and Hossein's rules always win; external skills give technique, process and QA only — never the look, never the channel's rules. Bundles live in `../../external/` (index: `../../external/README.md`); read the named `## SKILL …` section.
+
+- §0.6 is binding and overrides every external thumbnail skill (text RIGHT, images LEFT, fonts, brush underline, one accent, Vox collage of real things)
+- `greg-prospyr__thumbcraft-skills.md` → `thumbnail-creator` (video analysis → thumbnail ideas, A/B variants; ref `prompt-examples`)
+- `charlie947__social-media-skills.md` → `youtube-thumbnail` (high-CTR principles from a title)
+- `ArnavPuri__designskills.md` → `thumbnail-design`, `typography`, `color-palette`, `layout-composition`, `design-critique` (squint / mobile-size test)
+- `ravsau__youtuber-skills.md` → `youtube-packaging`; `Jakeschincariol__youtube-agent-skill.md` → `yt-package` (title + thumbnail as one pair)
+- `eachlabs__skills.md` → `eachlabs-image-edit` (background removal / upscale of real photos for cut-outs)
+- `skillandhq__creative-skills.md` → `editorial-magazine-event-poster`, `swiss-grid-talk-deck` (editorial grid craft); `anthropics__skills.md` → `canvas-design`
+
 ## 0 · ACCENT — mandatory pre-flight (the same rule as the video)
 
 **The accent is a variable per film, never hardcoded and never assumed.**
