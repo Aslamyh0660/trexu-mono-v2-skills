@@ -27,6 +27,13 @@ The example in `examples/trexu-mono-v2/` (`thumb-16x9.png`, source `examples/tre
 
 ---
 
+## 0.5 · [v2.1] Hossein's fixed rules (from the 16:9 Japan review)
+
+1. **Text ALWAYS on the RIGHT, images / symbols / objects ALWAYS on the LEFT.** Every thumbnail, every variant. (Persian reads right→left: the eye lands on the words first, then the picture.)
+2. **Real things, Vox collage style.** The left side is built from real items tied to the video: the real flag (e.g. Japan's Hinomaru, from Wikimedia `Flag_of_Japan.svg`), real company logos (Simple Icons / Wikimedia), real photos of the people / objects / places (cut out, halftone or duotone, paper sticker border, tape, hard ink shadow — `tools/vox_photo.py`). A drawn generic coin or a primitive robot is not enough.
+3. **Accurate objects.** Anything drawn must be structurally right and recognisable (the Japan film's robot arm was not). Prefer a real cut-out photo; see `STYLE_MONO_V2.md` §2b.
+4. **No noise:** no tiny English captions in corners, no bleed-off word cut in half at the edge.
+
 ## 1 · Style DNA (the only fixed thing)
 
 > *A single printed editorial poster: tactile bone-white paper with a subtle dot grid and fibre grain, a bold real halftone silhouette as the hero, ONE solid accent disc or block behind/under it (crushed by a hard ink offset shadow), a giant Vazirmatn Black Persian setup line in ink, and the punchline in white on a tilted (−2° to −3°) solid accent block. Optional: one crisp rubber stamp, one red marker underline, one tiny tracked uppercase English tech tag.*
@@ -34,7 +41,7 @@ The example in `examples/trexu-mono-v2/` (`thumb-16x9.png`, source `examples/tre
 Signature traits:
 
 - **Paper + ink + ONE accent.** Paper `#F4F2EE` (fibre + dot grid `#E3DED4`), ink `#0E0E0E`, greys `#E5E1D9` / `#6B6660` for captions and hairlines, the film's `ACCENT` on the disc/block and at most one small detail (a brush underline, a tiny square, the stamp).
-- **Hero:** a bold **halftone silhouette** (Torii gate, robotic arm, chip, globe, rocket, tower…) paired with **one bold solid accent disc/block** — e.g. a crimson sun behind a halftone Torii gate. Halftone dots are real dots (pitch ~13–18 px at 1920 width), ink on paper, never a blur filter.
+- **Hero (left side):** a **Vox-style collage of 2–3 real things** — a real photo cut-out (halftone / duotone), a real flag or logo, plus ONE bold solid accent disc/block — e.g. a halftone cut-out of a real industrial robot in front of the real Japanese flag's disc, the real OpenAI logo taped beside it. Halftone dots are real dots (pitch ~13–18 px at 1920 width), ink on paper, never a blur filter.
 - **Typography:** Vazirmatn Black 900 Persian, RTL. Line 1 (setup, 2–4 words) in ink, 220–240 px at 1920 wide. Line 2 (punchline, 1–3 words) in white on a **tilted (−2° to −3°) solid accent block** with a hard ink offset shadow (`14–16 px`), 190–210 px.
 - **Optional editorial details (max two):** one crisp **rubber stamp** (italic, accent or ink, rotated −6° to +10°, worn texture) · one **red marker underline** (hand-drawn, stroke ends uneven) · one tiny tracked uppercase English tech tag (`JAPAN · AI ARCHITECTURE`, `INDUSTRIAL ROBOTICS · NO.1`) with a small accent square and a hairline rule · a bleed-off low-contrast background word (`JAPAN`).
 - **Strictly 2D.** No 3D renders, no glossy bevels, no soft glows, no gradients, no rounded pills.
@@ -47,15 +54,15 @@ Signature traits:
 
 ### 16:9 YouTube thumbnail — `1920×1080` (build at 1920 and export PNG/JPG; JPG < 2 MB)
 
-- **One side (~42–45 %): the hero** — accent disc + halftone silhouette (e.g. sun at x≈1500, y≈560; gate below it), optionally a dotted baseline and one tracked mono caption.
-- **Other side (~55 %): the text block**, right-aligned (RTL) ending at a clean vertical axis (e.g. x≈1085):
+- **LEFT side (~42–45 %): the hero collage** — real photo cut-out(s) + real flag/logo + the accent disc (e.g. disc centred at x≈470, y≈540). **[v2.1] Always left.**
+- **RIGHT side (~55 %): the text block** — **[v2.1] always right**, right-aligned (RTL) to a clean vertical axis at x≈1830 (90 px margin):
   - tag line (tracked mono uppercase + accent square) and a hairline rule;
   - **line 1** — setup in ink, Vazirmatn Black 220–240 px;
   - **line 2** — white on the tilted accent block with hard offset shadow;
   - **subtitle** — 70–80 px, ink with the last power word in accent;
   - a **marker underline** under the subtitle's power word;
   - optional small tracked English translation line in grey;
-  - optional **rubber stamp** lower-left, rotated.
+  - optional **rubber stamp** inside the text column or overlapping the collage edge, rotated — never in the bottom-right badge zone.
 - **Keep the bottom-right corner (~280×120 px at 1280 width, i.e. ~420×180 at 1920) empty** — YouTube's duration badge sits there.
 - Safe margin: 60–90 px from every edge for anything important.
 - Test at **320 px wide** (phone feed): the headline reads, the hero is recognisable, the accent block pops.
@@ -121,7 +128,7 @@ Same rule as the motion graphics (`../../SKILL.md`):
 1. Read the script and the YouTube title. Write the punchline (line 2) first, then the setup (line 1).
 2. **Step 0 — accent:** ask Hossein which single accent colour this film gets, or derive it from the thumbnail (`python tools/accent_from_thumb.py thumbnail.jpg`). The video and thumbnail share the exact hex.
 3. List the real things in the story (companies, products, one number). Fetch their real logos.
-4. Invent the hero: the single object + accent disc that makes someone curious. Write one sentence on why it makes them click.
+4. Invent the hero collage (left side): 2–3 real things + the accent disc that make someone curious. Fetch the real photos (Wikimedia Commons / press kits, licence logged) and run them through `tools/vox_photo.py`. Write one sentence on why it makes them click.
 5. Build at 1920×1080 (16:9) and 1080×1920 (9:16) — Python/PIL like `examples/trexu-mono-v2/engine/thumbs.py`, or Remotion / any vector tool — then export PNG + JPG (quality 90+).
 6. Run the checklist; make **2 variants** (different hero or different line 2) for a CTR test.
 
@@ -142,6 +149,9 @@ Same rule as the motion graphics (`../../SKILL.md`):
 - [ ] Thumbnail text differs from the YouTube title.
 - [ ] No channel logo (no T), no borders/frames around the whole image, no small unreadable text, no clutter.
 - [ ] Ideas are new for this video (not copied from `examples/trexu-mono-v2/`).
+- [ ] **[v2.1]** Text on the RIGHT, images/symbols on the LEFT.
+- [ ] **[v2.1]** The left collage uses real things (photo cut-out, real flag, real logos), sourced and logged.
+- [ ] **[v2.1]** Every drawn object is accurate and recognisable at 320 px; no tiny English corner captions; no half-cut bleed word.
 
 ---
 
@@ -155,6 +165,8 @@ Same rule as the motion graphics (`../../SKILL.md`):
 - Logo chip without a real logo / a look-alike icon.
 - Two numbers competing; keep one — and only a verified one.
 - Copying the Torii gate + sun layout into a different video's thumbnail.
+- **[v2.1]** Putting the hero on the right and the text on the left.
+- **[v2.1]** A generic drawn coin / primitive robot instead of real cut-out photos, flags and logos.
 
 ---
 
