@@ -7,6 +7,15 @@ description: Write the YouTube title, description, chapters, tags and pinned com
 
 Read `../../CHANNEL.md` first. Most views come from Browse, so the title (with the thumbnail) decides whether the video gets watched at all.
 
+## External skills to read for this step
+
+> **Precedence:** `../../STYLE_MONO_V2.md`, `../../TASTE.md`, `../../CHANNEL.md` and Hossein's rules always win; external skills give technique, process and QA only — never the look, never the channel's rules. Bundles live in `../../external/` (index: `../../external/README.md`); read the named `## SKILL …` section.
+
+- `ravsau__youtuber-skills.md` → `youtube-description` (search-or-browse call + full description), `youtube-tags`, `youtube-packaging`
+- `Jakeschincariol__youtube-agent-skill.md` → `yt-seo`, `yt-chapters`, `yt-package`
+- `alirezarezvani__claude-skills.md` → `video-content-strategist` (search vs browse intent, packaging)
+- Persian-first copy and the channel's description template (§2) always win
+
 ## 1 · Title
 - One short Persian sentence, a **plain why/what question**, literal, little metaphor. Under ~60 characters.
 - Good: «چرا هوش مصنوعی نمیتونه خودشو بهتر کنه؟»، «کپچا دقیقاً با کلیک‌های تو چیکار می‌کنه؟»، «چرا ژاپن هوش مصنوعی نداره؟»
