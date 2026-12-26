@@ -7,6 +7,15 @@ description: Review a Hossein Trexu video's performance in YouTube Studio ~48 ho
 
 Read `../../CHANNEL.md` (What has worked). The channel's diagnosis so far: retention is fine; the bottlenecks are **impressions / CTR** and **returning viewers**. Every review ends with **one** concrete change.
 
+## External skills to read for this step
+
+> **Precedence:** `../../STYLE_MONO_V2.md`, `../../TASTE.md`, `../../CHANNEL.md` and Hossein's rules always win; external skills give technique, process and QA only — never the look, never the channel's rules. Bundles live in `../../external/` (index: `../../external/README.md`); read the named `## SKILL …` section.
+
+- `ravsau__youtuber-skills.md` → `youtube-retention` (timestamped fixes from the curve), `youtube-channel-audit`, `youtube-outliers`, `youtube-connect`
+- `Jakeschincariol__youtube-agent-skill.md` → `yt-retention`, `yt-audit`
+- `alirezarezvani__claude-skills.md` → `video-content-strategist`, `youtube-full` (pull public channel/video data)
+- `ravsau__youtuber-skills.md` → `youtube-monetization` (only if Hossein asks about revenue)
+
 ## 1 · When
 | Review | Timing | Focus |
 |---|---|---|
