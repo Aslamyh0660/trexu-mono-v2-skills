@@ -80,15 +80,21 @@ def main():
     ap.add_argument('--tape', action='store_true')
     ap.add_argument('--border', type=int, default=14, help='paper sticker border for --cut subject')
     ap.add_argument('--hq', action='store_true')
+    ap.add_argument('--gamma', type=float, default=1.0, help='>1 darkens light subjects (yellow robots, white products) so the halftone reads')
+    ap.add_argument('--flip', action='store_true', help='mirror horizontally (compose a reach toward the text)')
     a = ap.parse_args()
     global BIG; BIG = a.hq
 
     im = Image.open(a.src); im = ImageOps.exif_transpose(im)
+    if a.flip:
+        im = ImageOps.mirror(im)
     s = a.width / im.width
     im = im.resize((a.width, int(im.height * s)), Image.LANCZOS)
     alpha = subject_alpha(im) if a.cut == 'subject' else None
     gray = ImageOps.autocontrast(ImageOps.grayscale(im.convert('RGB')), cutoff=1)
     gray = gray.filter(ImageFilter.UnsharpMask(2, 110, 2))
+    if a.gamma != 1.0:
+        gray = gray.point(lambda v, g=a.gamma: int(255 * (v / 255.0) ** g))
     if a.mode == 'halftone':
         ht = halftone(gray, a.pitch or max(6, a.width // 110))
         art = Image.merge('RGB', [ht.point(lambda v, p=p, i=i: int(i + (p - i) * v / 255)) for p, i in zip(PAPER, INK)])
