@@ -7,6 +7,17 @@ description: Prepare the host's raw narration for editing: denoise and level it,
 
 Read `../../CHANNEL.md` (Audio). Narration is king: everything downstream (visuals, music, SFX) is timed to the file this skill produces, so it must be final before any animation starts.
 
+## External skills to read for this step
+
+> **Precedence:** `../../STYLE_MONO_V2.md`, `../../TASTE.md`, `../../CHANNEL.md` and Hossein's rules always win; external skills give technique, process and QA only — never the look, never the channel's rules. Bundles live in `../../external/` (index: `../../external/README.md`); read the named `## SKILL …` section.
+
+- Hossein's own recorded voice is the film; TTS only for scratch/temp VO or timing tests
+- `MengTo__Skills.md` → `elevenlabs-tts` (ElevenLabs API usage, word timings)
+- `eachlabs__skills.md` → `eachlabs-voice-audio` (TTS / STT / voice conversion / audio clean-up models)
+- `michaelboeding__skills.md` → `voice-generation`, `audio-producer-agent`
+- `NoizAI__skills.md` (link-only) → `tts` SRT-timeline rendering, `speech-to-text`
+- `alirezarezvani__claude-skills.md` → `video-beat-board` (150 wpm timing per beat); `tools/transcribe.py` stays the default for Persian word timestamps
+
 ## 0 · Intake
 - Keep the **original file untouched**; work on copies (`voice_raw.*` → `voice_clean.wav`).
 - Note format, sample rate, length, and whether it already carries a cleaning service's jingle.
