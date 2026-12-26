@@ -7,6 +7,17 @@ description: Write the Persian narration script ("دیالوگ") for a Hossein T
 
 Read `../../CHANNEL.md` first. The script is read aloud by the host as a voice-over over One-Take Portal Motion graphics (`/SKILL.md`). Write for the ear first, and for the camera second.
 
+## External skills to read for this step
+
+> **Precedence:** `../../STYLE_MONO_V2.md`, `../../TASTE.md`, `../../CHANNEL.md` and Hossein's rules always win; external skills give technique, process and QA only — never the look, never the channel's rules. Bundles live in `../../external/` (index: `../../external/README.md`); read the named `## SKILL …` section.
+
+- `ravsau__youtuber-skills.md` → `youtube-script` (hook + setup-tension-payoff), `youtube-packaging` (script from a packaged title)
+- `Jakeschincariol__youtube-agent-skill.md` → `yt-script`, `yt-retention` (write against drop-off points)
+- `michaelboeding__skills.md` → `walkthrough-script-agent`, `video-producer-agent` (script → production hand-off)
+- `alirezarezvani__claude-skills.md` → `video-beat-board` (does the VO fit the time? cut list), `content-humanizer` (de-AI the draft — apply to Persian with care)
+- `ericporres__voice-as-a-skill.md` → root SKILL (build/refresh a *writing-voice* profile of Hossein's scripts from real samples)
+- `iart-ai__motion-skills.md` → `explainer-video` ref `script-to-screen-workflow` (write lines that can be shown)
+
 ## 1 · Length and shape
 - **2,700–3,000 words** (≈ 15–20 min at the host's pace). A ~1,000-word draft is too short.
 - Themed **section headings** (short, curiosity-driven) so the editor can make chapters. Flow:
