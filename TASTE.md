@@ -50,3 +50,8 @@ That agent did not follow rules mechanically. It:
 - built one world at a time, **rendered stills every ~2 s, looked at them, and fixed** what was ugly, cramped, cut off or static, usually two or three rounds per world;
 - treated the film as a director would: rhythm, contrast between worlds, a rising energy towards the end.
 Do the same. Plan for iteration; a first draft is never the delivery.
+
+
+## v2.1 additions (2026-12-26, Hossein's 16:9 review)
+- Loves: real photos mixed into the motion, Vox-style collage; smooth gliding passes between scenes; thumbnails with text on the right and real things (flag, logos, photos) on the left.
+- Dislikes: a type-mask word growing over the old scene; transitions that flash the old scene back, spark or snap; dry scene jumps; synthesized music beds; badly drawn objects (robot, train); tiny unreadable text; small content in a big empty 16:9 frame; the same card layout over and over.

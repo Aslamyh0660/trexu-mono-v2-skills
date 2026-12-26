@@ -33,7 +33,8 @@ A complete, agent-readable production kit for a Persian-language tech/AI explain
 | [`CHANNEL.md`](CHANNEL.md) | Channel profile: audience, tone, visual identity, fixed rules |
 | [`template/`](template/) | Inherited Remotion project kit (`kit.tsx`, `mono.tsx`, `trans3.tsx`, fonts, `style.ts` with the `ACCENT` variable) — optional TSX route for the same style |
 | [`assets/sfx/`](assets/sfx/) | The soft SFX pack used in the approved films (MIT, from reelcn) |
-| [`tools/`](tools/) | `accent_from_thumb.py` (derive the accent from a thumbnail), `transcribe.py` (Persian word timestamps), `tighten_silences.py`, `mix_music.py`, `stills.sh`, `contact_sheet.py` |
+| [`tools/`](tools/) | `accent_from_thumb.py` (derive the accent from a thumbnail), `transcribe.py` (Persian word timestamps), `tighten_silences.py`, `mix_music.py`, `stills.sh`, `contact_sheet.py`, **v2.1:** `check_transitions.py` (mandatory transition QA), `vox_photo.py` (real photos → Vox-style print cut-outs) |
+| [`CHANGELOG.md`](CHANGELOG.md) | **v2.1** fixes from Hossein's review of the 16:9 Japan film |
 | [`skills/topic-ideas`](skills/topic-ideas/SKILL.md) | Find and score video topics |
 | [`skills/narration-script`](skills/narration-script/SKILL.md) | Write the Persian narration (with visual beats) |
 | [`skills/voice-audio-prep`](skills/voice-audio-prep/SKILL.md) | Clean the voice, get word timestamps |
@@ -79,7 +80,7 @@ The inherited Remotion kit (`template/`) is the alternative: `npm i remotion @re
 - Persian text: Vazirmatn. Latin names and numbers: Inter / JetBrains Mono, Latin digits.
 - **One accent colour per film** — asked from Hossein at the start or derived from the thumbnail; never assumed, never hardcoded.
 - No channel logo (no T) in videos or thumbnails, no letterbox bars, no registration/crop marks, no frame lines, no colour swatch strips.
-- Music calm and minimal, 18–22 dB under the voice; SFX paper/stamp/typewriter soft and sparse; master −14.0 LUFS, True Peak ≤ −1.0 dBTP.
+- Music: real licensed tracks only (never a synthesized bed), calm, ~20–22 dB under the voice; SFX paper/stamp/typewriter soft and sparse; master −14.0 LUFS, True Peak ≤ −1.0 dBTP.
 - Every upload is private first; publishing only after Hossein's explicit OK.
 
 ---
