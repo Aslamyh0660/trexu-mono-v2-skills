@@ -7,6 +7,15 @@ description: Upload and set up a finished Hossein Trexu video in YouTube Studio:
 
 Read `../../CHANNEL.md`. The core rule: **upload private, set everything, send it to the owner, publish only after his explicit OK.** Never make a video public, unlisted or scheduled on your own.
 
+## External skills to read for this step
+
+> **Precedence:** `../../STYLE_MONO_V2.md`, `../../TASTE.md`, `../../CHANNEL.md` and Hossein's rules always win; external skills give technique, process and QA only — never the look, never the channel's rules. Bundles live in `../../external/` (index: `../../external/README.md`); read the named `## SKILL …` section.
+
+- Upload stays PRIVATE until Hossein approves (§3–§4); no external skill changes that
+- `ravsau__youtuber-skills.md` → `youtube-virality-gate` (8-gate SHIP/FIX/KILL pre-publish check), `youtube-connect` (read-only API setup)
+- `Jakeschincariol__youtube-agent-skill.md` → `yt-chapters`, `yt-comment` (pinned comment)
+- `alirezarezvani__claude-skills.md` → `video-conform` (final MP4 + loudness gate before upload); `Darkshanu__motion-graphics-skills.md` → `broadcast-export-qa`
+
 ## 1 · Pre-flight check (render)
 - [ ] 1920×1080 (or 4K), H.264, AAC 48 kHz, `+faststart`; plays start to end without glitches.
 - [ ] **No channel logo (the T) anywhere**: body, end card, watermark.
