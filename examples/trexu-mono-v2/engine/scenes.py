@@ -27,10 +27,7 @@ def compose(t):
         if at - pre <= t < at + post:
             A = SCENES[k - 1](t)
             B = SCENES[k](t)
-            fn = T.TRANS[kind]
-            if kind == 'typemask':
-                return fn(A, B, t, at, arg)
-            return fn(A, B, t, at)
+            return T.run(kind, A, B, t, at, pre, post, arg)   # v2.1: always through the smooth runner
     for i in range(len(SCENES)):
         if BOUNDS[i] <= t < BOUNDS[i + 1]:
             return SCENES[i](t)

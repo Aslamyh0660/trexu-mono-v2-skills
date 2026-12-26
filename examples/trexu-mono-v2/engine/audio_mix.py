@@ -1,3 +1,7 @@
+# [v2.1] DEPRECATED MUSIC: the synthesized pad/tick/sub-pulse bed in this file was rejected by Hossein.
+# Keep only the SFX event list + loudness/master code; take music from real licensed tracks via tools/mix_music.py
+# (see skills/music-sfx). Set USE_SYNTH_BED = False.
+USE_SYNTH_BED = False
 # -*- coding: utf-8 -*-
 """TREXU MONO v2 · audio: voice-first mix, warm minimal editorial pulse bed, paper/print SFX, -14 LUFS master (48k stereo)."""
 import os, sys, math, subprocess, json, wave
@@ -98,7 +102,7 @@ bed = bed.astype(np.float32)
 bed_rms = math.sqrt(float((bed ** 2).mean()))
 bed_gain = voice_active * (10 ** (-20.0 / 20.0)) / (bed_rms + 1e-12)
 bed = bed * bed_gain
-bed_st = np.stack([bed, bed], axis=1)
+bed_st = np.stack([bed, bed], axis=1) * (1.0 if USE_SYNTH_BED else 0.0)   # [v2.1] off; add a real licensed track instead
 
 # ------------------------------------------------------------------ SFX
 def load_sfx(name):

@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""TREXU MONO v2 · paper & ink transitions (vertical 1080x1920)."""
+"""TREXU MONO v2.1 · paper & ink transitions (resolution-agnostic: W/H come from v2lib).
+v2.1 fixes: typemask word lands on an EMPTY page first; misreg direction/wrap bug; slice without flicker;
+run() carries every transition with a soft camera move. QA every build with tools/check_transitions.py."""
 import sys, math
 sys.path.insert(0, '/workspace/work/trexu-mono-v2')
 from v2lib import *
@@ -70,36 +72,64 @@ def t_tear(A, B, t, at):
     return out.convert('RGB')
 
 
-# ---- 3 · hard inversion slice cut ----
+# ---- 3 · ink/paper slice (v2.1: no flicker, no random scatter, no invert flash) ----
+# Seven horizontal bands of the next page slide in from alternating sides with a 50 ms stagger.
 def t_invert(A, B, t, at):
-    f = int(math.floor((t - (at - 0.2)) * 30))
     N = 7
-    out = Image.new('RGB', (W, H), rgb(INK))
-    src = B if t >= at else A
-    scatter = abs(t - at) < 0.17
+    out = A.copy()
     for i in range(N):
         y0 = int(round(i * H / N)); y1 = int(round((i + 1) * H / N))
-        band = src.crop((0, y0, W, y1))
-        off = 0
-        if scatter:
-            off = int((rnd('vi%d_%d' % (i, f)) - 0.5) * 300 * (1 if f % 2 else -1))
-        if f % 3 == 1 and scatter:
-            band = ImageOps.invert(ImageOps.grayscale(band)).convert('RGB')
-        out.paste(band, (off, y0))
+        st = at - 0.40 + i * 0.05
+        e = cbez(0.65, 0, 0.35, 1)(seg(t, st, st + 0.45))
+        if e <= 0:
+            continue
+        dirn = 1 if i % 2 else -1
+        x = int(round(dirn * (1 - e) * W))
+        out.paste(B.crop((0, y0, W, y1)), (x, y0))
+        if 0 < e < 1:
+            edge = x if dirn > 0 else x + W
+            ImageDraw.Draw(out).rectangle([edge - 3, y0, edge + 3, y1], fill=rgb(INK))
     return out
 
 
-# ---- 4 · giant type mask reveal ----
+# ---- 4 · giant type mask reveal (v2.1: word on an EMPTY page) ----
+# Phase 1  at-0.95 → at-0.55 : the old page clears into one blank field (no old elements left)
+# Phase 2  at-0.55 → at-0.30 : the word sits alone on the blank page, next world visible ONLY inside it
+# Phase 3  at-0.40 → at+0.60 : the word travels to camera (in-out ease) until it fills the frame
+TM_PRE, TM_POST = 1.00, 0.60
+
+
 def t_typemask(A, B, t, at, arg):
-    word, base, color, w0s = arg
+    word, base, color, w0s = arg[:4]
+    # blank page tone = the OPPOSITE of the incoming world, so the world inside the letters reads clearly
+    if len(arg) > 4:
+        field_hex = arg[4]
+    else:
+        lum = float(np.asarray(B.convert('L').resize((64, 36))).mean())
+        field_hex = INK if lum > 128 else PAPER
+    field = Image.new('RGB', (W, H), rgb(field_hex))
     base_sp = sprite(word, FA_BLACK if base == 'R' else EN_BLACK, w0s, color, base=base)
     w0, h0 = base_sp.size
-    e = cbez(0.70, 0, 0.84, 0)(seg(t, at - 0.55, at + 0.30))
-    s = lerp(0.62, 18.0, e)
     al = base_sp.split()[3]
+    c = cbez(0.65, 0, 0.35, 1)(seg(t, at - TM_PRE, at - 0.50))          # clear old page (in-out, no pop)
+    appear = cbez(0.65, 0, 0.35, 1)(seg(t, at - 0.75, at - 0.40))      # word lands on blank page
+    grow = cbez(0.45, 0, 0.25, 1)(seg(t, at - 0.40, at + TM_POST))     # smooth travel to camera, soft landing
+    # old page: gently recedes (scale 1 → 0.96) while it dissolves into the blank field
+    Ash = affine_layer(A.convert('RGBA'), W, H, CX, CY, scale=lerp(1.0, 0.96, c)).convert('RGB')
+    out = Image.blend(Ash, field, c)
+    s = lerp(0.58, 0.70, appear) * (30.0 ** grow)          # exponential zoom = constant perceived speed
     mask = al.transform((W, H), Image.AFFINE, (1 / s, 0, w0 / 2 - CX / s, 0, 1 / s, h0 / 2 - CY / s), resample=Image.BILINEAR)
-    out = A.copy()
+    if appear < 1:
+        mask = mask.point(lambda v, a=appear: int(v * a))
+    # hard ink offset shadow of the word while it is small (print feel), fades as it grows
+    if grow < 0.35 and appear > 0:
+        off = int(round(12 * s / 0.7))
+        sh = Image.new('L', (W, H), 0); sh.paste(mask, (off, off))
+        sh = ImageChops.subtract(sh, mask).point(lambda v, k=(1 - grow / 0.35): int(v * k))
+        out.paste(Image.new('RGB', (W, H), rgb(ACC if field_hex == INK else INK)), (0, 0), sh)
     out.paste(B, (0, 0), mask)
+    if grow > 0.60:   # last stretch: the leftover field between giant letters melts away, lands exactly on B
+        out = Image.blend(out, B, cbez(0.65, 0, 0.35, 1)((grow - 0.60) / 0.40))
     return out
 
 
@@ -180,24 +210,52 @@ def t_bleed(A, B, t, at):
     return out
 
 
-# ---- 8 · misregistration plate slide ----
+# ---- 8 · misregistration plate slide (v2.1: fixed direction, no wrap-around) ----
+def _shift(a, dx):
+    if dx == 0:
+        return a
+    o = np.empty_like(a)
+    if dx > 0:
+        o[:, dx:] = a[:, :-dx]; o[:, :dx] = a[:, :1]
+    else:
+        o[:, :dx] = a[:, -dx:]; o[:, dx:] = a[:, -1:]
+    return o
+
+
 def t_misreg(A, B, t, at):
-    e = E_IO(seg(t, at - 0.46, at + 0.16))
-    a = np.asarray(A)
-    b = np.asarray(B)
-    dx = int(round((1 - e) * 140))
-    # A slides left, B slides right (they register at e=1)
-    a2 = np.roll(a, -dx, axis=1) if dx else a
-    b2 = np.roll(b, dx, axis=1) if dx else b
-    split = int(round(W * (1 - e)))
-    out = np.empty_like(a)
+    e = E_IO(seg(t, at - 0.60, at + 0.30))
+    a = np.asarray(A); b = np.asarray(B)
+    split = int(round(W * e))                       # B grows from the left edge, A leaves to the right
+    a2 = _shift(a, int(round(e * 120)))             # outgoing plate drifts right
+    b2 = _shift(b, -int(round((1 - e) * 120)))      # incoming plate registers from the left
+    out = a2.copy()
     out[:, :split] = b2[:, :split]
-    out[:, split:] = a2[:, split:]
     im = Image.fromarray(out, 'RGB')
-    d = ImageDraw.Draw(im)
     if 0 < split < W:
-        d.rectangle([split - 7, 0, split + 7, H], fill=rgb(ACC))
+        ImageDraw.Draw(im).rectangle([split - 6, 0, split + 6, H], fill=rgb(ACC))
     return im
+
+
+# ---- v2.1 · smooth runner: every transition is carried by a soft camera move ----
+# Outgoing page eases forward (≤3 % push) during the pre-roll, incoming page settles from 103 % → 100 %
+# during the post-roll, so nothing ever "snaps". Use run() from the composer, never TRANS[k] directly.
+# Native windows each effect was drawn for; run() time-stretches an effect to the (longer) window in TWIN,
+# so you slow a transition down by giving it a longer window — never by editing the effect.
+NATIVE = {'press': (0.50, 0.15), 'tear': (0.50, 0.25), 'invert': (0.45, 0.40), 'typemask': (1.00, 0.60),
+          'dot': (0.58, 0.22), 'shred': (0.45, 0.25), 'bleed': (0.45, 0.15), 'misreg': (0.60, 0.30)}
+MIN_WINDOW = 0.80   # v2.1 rule: no scene-to-scene pass shorter than 0.8 s in total
+
+
+def run(kind, A, B, t, at, pre, post, arg=None):
+    ka = cbez(0.65, 0, 0.35, 1)(seg(t, at - pre, at))          # 0 → 1, stays 1 after the cut
+    kb = cbez(0.22, 1, 0.36, 1)(seg(t, at, at + post))         # 0 before the cut, → 1 at the end
+    A = affine_layer(A.convert('RGBA'), W, H, CX, CY, scale=1.0 + 0.03 * ka).convert('RGB')
+    if kb < 1:
+        B = affine_layer(B.convert('RGBA'), W, H, CX, CY, scale=1.03 - 0.03 * kb).convert('RGB')
+    npre, npost = NATIVE[kind]
+    tt = at + (t - at) * (npre / pre if t < at else npost / post)     # effect clock (scenes keep real time)
+    fn = TRANS[kind]
+    return fn(A, B, tt, at, arg) if kind == 'typemask' else fn(A, B, tt, at)
 
 
 TRANS = {
@@ -206,22 +264,22 @@ TRANS = {
 }
 # (kind, pre-roll, post-roll, arg) for boundaries 1..19
 TWIN = [
-    ('press', 0.50, 0.15, None),
-    ('tear', 0.50, 0.25, None),
-    ('invert', 0.20, 0.20, None),
-    ('typemask', 0.55, 0.30, ('چین', 'R', INK, 420)),
-    ('dot', 0.58, 0.22, None),
-    ('shred', 0.45, 0.25, None),
-    ('bleed', 0.45, 0.15, None),
-    ('invert', 0.20, 0.20, None),
-    ('press', 0.50, 0.15, None),
-    ('typemask', 0.55, 0.30, ('13%', 'L', PAPER, 420)),
-    ('misreg', 0.46, 0.16, None),
-    ('tear', 0.50, 0.25, None),
-    ('press', 0.50, 0.15, None),
-    ('invert', 0.20, 0.20, None),
-    ('typemask', 0.55, 0.30, ('LLM', 'L', PAPER, 420)),
-    ('bleed', 0.45, 0.15, None),
-    ('dot', 0.58, 0.22, None),
-    ('tear', 0.50, 0.25, None),
+    ('press', 0.80, 0.24, None),
+    ('tear', 0.80, 0.40, None),
+    ('invert', 0.72, 0.64, None),
+    ('typemask', 1.00, 0.60, ('چین', 'R', INK, 420)),
+    ('dot', 0.93, 0.35, None),
+    ('shred', 0.72, 0.40, None),
+    ('bleed', 0.72, 0.24, None),
+    ('invert', 0.72, 0.64, None),
+    ('press', 0.80, 0.24, None),
+    ('typemask', 1.00, 0.60, ('13%', 'L', PAPER, 420)),
+    ('misreg', 0.96, 0.48, None),
+    ('tear', 0.80, 0.40, None),
+    ('press', 0.80, 0.24, None),
+    ('invert', 0.72, 0.64, None),
+    ('typemask', 1.00, 0.60, ('LLM', 'L', PAPER, 420)),
+    ('bleed', 0.72, 0.24, None),
+    ('dot', 0.93, 0.35, None),
+    ('tear', 0.80, 0.40, None),
 ]
