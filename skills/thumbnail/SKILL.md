@@ -37,43 +37,46 @@ The example in `examples/trexu-mono-v2/` (`thumb-16x9.png`, source `examples/tre
 
 ## 0.6 · [v2.2] APPROVED THUMBNAIL FORMULA (Hossein, 2026-12-26 — binding)
 
-Reference: `examples/thumbnail-v2.2/` → `final-thumbnail-16x9.jpg` (approved), `evolution-board.jpg` (every rejected version and why), `thumb_samurai.py` (standalone template — swap hero / logo / flag / words / accent).
+> **Read this first:** the section separates **fixed rules** (every thumbnail) from **the Japan example** (one video's answer to those rules). The robot samurai, the Japanese flag, the OpenAI logo and the seigaiha waves are **examples only** — never copy them into another video. Each video invents its own hero, its own real marks and its own pattern from its own story.
 
-### Fonts (exact — exactly TWO families, render with Pillow `Layout.RAQM`, `direction='rtl'`)
-| Role | Font | Size @1920 | Colour / treatment |
+Reference: `examples/thumbnail-v2.2/` → `final-thumbnail-16x9.jpg` (approved), `evolution-board.jpg` (every rejected version and why), `thumb_samurai.py` (template — replace hero / marks / pattern / words / accent).
+
+### A · FIXED RULES (every thumbnail)
+
+**1. Fonts — exactly TWO families** (Pillow `Layout.RAQM`, `direction='rtl'`)
+| Role | Font | Size @1920 | Treatment |
 |---|---|---|---|
-| **Main headline (line 1)** | **Lalezar Regular** (`fonts/Lalezar-Regular.ttf`, OFL) | **250 px** | ink `#0E0E0E` + **stepped hard print shadow** in `#CFC8BC`, three copies offset 14 / 9 / 5 px down-right (2D, never blurred) |
-| **Punchline (line 2)** | **Lalezar Regular** | **230 px** | white on a solid `ACCENT` block, padding 56 × 26 px, tilted **−2.6°**, hard ink shadow 16 / 18 px |
-| **Subtitle (small title)** | **Vazirmatn Black** (`fonts/Vazirmatn-Black.ttf`) | **70 px**, **two lines**, line gap 90 px | ink, right-aligned to the same axis (x = 1830) |
-- Thick and readable, never strange. **Rejected:** Reem Kufi (geometric Kufi — "I don't like it at all"), thin fonts (Parastoo, Nahid, Gandom), calligraphic Ruqaa/Nastaliq, a headline with no structure (plain Vazirmatn with no shadow looked "too simple").
+| Main headline (line 1) | **Lalezar Regular** (`fonts/Lalezar-Regular.ttf`, OFL) | ~250 px | ink + **stepped hard print shadow** `#CFC8BC`, three copies offset 14 / 9 / 5 px (2D, never blurred) |
+| Punchline (line 2) | **Lalezar Regular** | ~230 px | white on a solid `ACCENT` block, padding 56 × 26, tilted −2.6°, hard ink shadow 16 / 18 |
+| Subtitle (small title) | **Vazirmatn Black** | ~70 px, two lines | ink, same right axis |
+- Thick and readable, never strange. Rejected: Reem Kufi, thin fonts (Parastoo / Nahid / Gandom), Ruqaa / Nastaliq, a headline with no shadow/structure.
 
-### Ink brush underline (the film's marker language)
-- Under the **1–2 most important words of the subtitle** (e.g. «جا موند»), one hand-made **ink brush stroke** in `ACCENT`: tapered ends, ragged edges, 5–7 dry-brush streak gaps, ~20 px thick, rotated −1.5°, sitting **below the baseline** (never covering letters). One per thumbnail.
+**2. Ink brush underline** — one accent brush stroke (tapered, ragged, dry-brush streaks, ~20 px, below the baseline, never over letters) under the 1–2 most important words of the subtitle. One per thumbnail.
 
-### Words
-- Line 1 + punchline = the blunt claim in 2 + 1 words (e.g. «پول دادن» / «خریدن!»). Subtitle = the plain consequence in ≤ 7 words (e.g. «ژاپن کلاً از رقابت / هوش مصنوعی جا موند»). ~10 words total, no tags, no tiny English, no stamp when the subtitle already says it.
+**3. Words** — direct, in the viewer's words: line 1 + punchline = the blunt claim (2 + 1 words), subtitle = the plain consequence (≤ 7 words, two lines). ~10 words total; no tags, no tiny English, no stamp that repeats the subtitle.
 
-### Layout
-- **Text RIGHT** (right edge on x = 1830, 90 px margin) · **visuals LEFT** (x 0–1000). Keep the bottom-right badge zone free.
+**4. Layout** — text RIGHT (axis x = 1830), visuals LEFT (x 0–1000); bottom-right badge zone free.
 
-### Hero (left) — one bespoke illustrated character that fuses the video's two ideas
-- E.g. **robot samurai** = Japan + AI: humanoid robot face (metal faceplate, mechanical jaw, cables) wearing a samurai **kabuto** with crescent crest and armor. Bust, three-quarter view **facing the text**, ~118 % of frame height so it is cropped at the bottom, anchored bottom-left.
-- **Style:** crisp black ink line art + fine halftone dot shading, white highlights, black/white/grey only, `ACCENT` on 1 tiny detail (the eye glow). A generated illustration is fine (prompt pattern in `examples/thumbnail-v2.2/README.md`), on chroma green → transparent.
-- Paper **sticker border 14 px** (`#FAF8F4`) + hard ink shadow 14 px.
-- **Rejected:** real photos of machines pushed through halftone / cut-out ("deformed and ugly"), primitive or icon vectors ("ugly", "empty"), a halftone coin, a disembodied robot hand paying cash on a dark torn panel ("awful").
+**5. Hero (left)** — ONE strong, bespoke illustrated character / object that **fuses the video's two core ideas** into one image. Ink line art + fine halftone shading, black/white/grey, `ACCENT` on one tiny detail; big (bust or close-up, cropped by the frame), facing the text; paper sticker border ~14 px + hard ink shadow. Never: real photos of machines pushed through halftone, primitive/icon vectors, clichés (a coin, a generic hand).
 
-### Behind the hero — real marks
-- The **real flag** of the country (official proportions; Japan: white, disc Ø = 3/5 of height, disc in `ACCENT`) as a big **torn-paper sheet** (~900 px wide, −5°), thin ink print edge, two masking-tape strips, hard 16 px shadow, **partly hidden** behind the hero's head.
-- The **real logo** of the other side of the story (e.g. OpenAI / ChatGPT, Simple Icons, ink) on a **torn white sticker card** (~300 px, +9°, hard 12 px shadow) overlapping the flag's corner, between hero and text.
+**6. Real marks behind the hero** — 1–2 real things from the story (a flag, a company logo, a document, a product…) as torn-paper / sticker pieces with tape and hard shadows, partly hidden by the hero. Real shapes only, sourced and logged.
 
-### Background — uniform but never empty
-- One tone of paper `#F4F2EE` covered edge to edge by a **culture-specific pattern** at low contrast — for Japan **seigaiha waves** (radius 60 px, 4 concentric arcs, 4 px lines in `#E2DDD3`). Plain dot grids or flat colour read as "too simple / empty". Light grain 2.6 on top.
+**7. Background — uniform but never empty** — one paper tone with a low-contrast pattern **that belongs to the video's world** (cultural, technical or thematic). Not a plain dot grid, not flat colour.
 
-### Theme
-- **Light** is the default (Hossein chose it). A dark variant (ink background, white text, luminance-inverted hero keeping the accent hue) is optional.
+**8. Theme** — light by default; dark only on request.
 
-### Accent budget for this formula
-- Punchline block · flag disc · hero eye glow · brush underline — all the same `ACCENT` hex, nothing else coloured.
+**9. Accent budget** — punchline block + the brush underline + at most one or two small accent details in the hero/marks; one hex.
+
+### B · THE JAPAN EXAMPLE (how the rules were answered once — do NOT reuse)
+| Rule | Japan AI video's answer |
+|---|---|
+| Words | «پول دادن» / «خریدن!» · «ژاپن کلاً از رقابت / هوش مصنوعی جا موند», brush under «جا موند» |
+| Hero (fusion) | robot samurai = Japan + AI (robot face + kabuto + armor), red eye glow |
+| Real marks | Flag of Japan (torn sheet, disc in accent) + OpenAI logo sticker |
+| Pattern | seigaiha waves `#E2DDD3` on `#F4F2EE` |
+| Accent | `#E8381F` |
+
+Other videos must find their own fusion, marks and pattern (e.g. a video about Korean chips would need a different hero and a different pattern — invent it, ask Hossein if unsure).
 
 ## 1 · Style DNA (the only fixed thing)
 
